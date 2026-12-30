@@ -73,9 +73,9 @@ static const double ISOSPIN_I3[6] = {
 };
 
 /* Strangeness, Charm, Bottomness, Topness */
-int STRANGENESS[6] = {0, 0, 0, -1, 0, 0};
+int STRANGENESS[6]  = {0, 0, 0,-1, 0, 0};
 int CHARM_NUM[6]    = {0, 0, 1, 0, 0, 0};
-int BOTTOM_NUM[6]   = {0, 0, 0, 0, 0, -1};
+int BOTTOM_NUM[6]   = {0, 0, 0, 0, 0,-1};
 int TOP_NUM[6]      = {0, 0, 0, 0, 1, 0};
 
 /* Names */
