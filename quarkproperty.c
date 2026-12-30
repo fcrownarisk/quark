@@ -73,15 +73,15 @@ static const double ISOSPIN_I3[6] = {
 };
 
 /* Strangeness, Charm, Bottomness, Topness */
-static const int STRANGENESS[6] = {0, 0, 0, -1, 0, 0};
-static const int CHARM_NUM[6]    = {0, 0, 1, 0, 0, 0};
-static const int BOTTOM_NUM[6]   = {0, 0, 0, 0, 0, -1};
-static const int TOP_NUM[6]      = {0, 0, 0, 0, 1, 0};
+int STRANGENESS[6] = {0, 0, 0, -1, 0, 0};
+int CHARM_NUM[6]    = {0, 0, 1, 0, 0, 0};
+int BOTTOM_NUM[6]   = {0, 0, 0, 0, 0, -1};
+int TOP_NUM[6]      = {0, 0, 0, 0, 1, 0};
 
 /* Names */
-static const char* FLAVOR_NAME[6] = {"up","down","charm","strange","top","bottom"};
-static const char* COLOR_NAME[3]  = {"red","green","blue"};
-static const char* PARITY_NAME[2] = {"","anti"};
+char* FLAVOR_NAME[6] = {"up","down","charm","strange","top","bottom"};
+char* COLOR_NAME[3]  = {"red","green","blue"};
+char* PARITY_NAME[2] = {"","anti"};
 
 /*=== BIT-PACKED QUARK ID (zero overhead) ===*/
 typedef uint32_t QuarkID;
@@ -171,8 +171,7 @@ static const QuarkID QUARK_TABLE[12] = {
 int main(void) {
     printf("%-3s %-18s %9s %8s %8s %8s %5s %5s %3s %3s %3s %3s %s\n",
            "#","NAME","MASS(MeV)","Q(e)","SPIN(ℏ)","BARYON","I","I₃","S","C","B̃","T","STABLE");
-    printf("%.*s\n", 115, 
-           "------------------------------------------------------------------------------------------------------------------");
+    printf("%.*s\n", 115,"--------------------------------");
     
     for (int i = 0; i < 12; i++) {
         QuarkProperties p = quark_get_properties(QUARK_TABLE[i]);
