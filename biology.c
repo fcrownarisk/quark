@@ -381,12 +381,9 @@ Protein* translate_mRNA(RNAStrand *mrna, Ribosome *ribosome) {
 // CENTRAL DOGMA
 
 void central_dogma_simulation(DNAStrand *gene) {
-    log_msg(LOG, "\n╔════════════════════════════════════════╗");
     log_msg(LOG, "║  CENTRAL DOGMA: DNA → RNA → Protein   ║");
-    log_msg(LOG, "╚════════════════════════════════════════╝\n");
     
     log_msg(LOG, "STEP 1: DNA REPLICATION");
-    log_msg(LOG, "─────────────────────");
     log_dna(LOG, gene, "Original DNA");
     ReplicationFork *fork = replicate_dna_full(gene);
     log_dna(LOG, fork->strand1, "Strand 1");
@@ -394,7 +391,6 @@ void central_dogma_simulation(DNAStrand *gene) {
     log_msg(LOG, "✓ DNA replicated (semi-conservative)\n");
     
     log_msg(LOG, "STEP 2: TRANSCRIPTION");
-    log_msg(LOG, "────────────────────");
     RNAStrand *mrna = transcribe_gene(gene, "TATA", "TTTT");
     if (mrna) {
         log_rna(LOG, mrna, "mRNA");
@@ -412,13 +408,11 @@ void central_dogma_simulation(DNAStrand *gene) {
     }
     
     log_msg(LOG, "STEP 3: TRANSLATION");
-    log_msg(LOG, "──────────────────");
     RNAStrand *large = transcribe_rRNA(create_dna("GGUGGCUCG"), 0, -1);
     RNAStrand *small = transcribe_rRNA(create_dna("GGUGGCUCG"), 0, -1);
     Ribosome *ribosome = create_ribosome(large, small);
     Protein *protein = translate_mRNA(mrna, ribosome);
     log_msg(LOG, "✓ Protein folded into functional 3D structure");
-    
     free(gene->bases); free(gene);
     free(fork->strand1->bases); free(fork->strand1);
     free(fork->strand2->bases); free(fork->strand2);
@@ -432,22 +426,14 @@ void central_dogma_simulation(DNAStrand *gene) {
 
 
 // MAIN
-
 int main() {
     LOG = create_logger();
-    log_msg(LOG, "╔════════════════════════════════════════╗");
     log_msg(LOG, "║  DNA → RNA → PROTEIN SIMULATION      ║");
     log_msg(LOG, "║  Replication • Transcription • Translation ║");
-    log_msg(LOG, "╚════════════════════════════════════════╝");
-    
     DNAStrand *gene = create_dna("TATATACGTATGGCTTACGATAAATTTTT");
     gene->is_double_stranded = true;
     central_dogma_simulation(gene);
-    
-    log_msg(LOG, "\n╔════════════════════════════════════════╗");
-    log_msg(LOG, "║  SIMULATION COMPLETE                  ║");
-    log_msg(LOG, "╚════════════════════════════════════════╝");
-    
+    log_msg(LOG, "║  SIMULATION COMPLETE                  ║");    
     print_logs(LOG);
     free_logger(LOG);
     return 0;
